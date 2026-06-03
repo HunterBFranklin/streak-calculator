@@ -12,7 +12,7 @@ Plug into any application that tracks repeated user actions over time to surface
 ```bash
 npm install
 npm test
-node server.js  # port 3001.
+node server.js  # port 3004.
 ```
  
 ## `POST /streak`
