@@ -5,5 +5,5 @@
 
 const { app } = require('./streakService');
 
-const PORT = process.env.PORT || 3001;
+const PORT = process.env.PORT || 3004;
 app.listen(PORT, () => console.log(`streak-calculator running on port ${PORT}`));

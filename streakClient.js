@@ -7,7 +7,7 @@
 // Usage: 'node server.js' first, then 'node streakClient.js [port]'.
 
 const http = require('http');
-const PORT = process.argv[2] || 3001;
+const PORT = process.argv[2] || 3004;
 
 function post(path, body) {
   return new Promise((resolve, reject) => {
