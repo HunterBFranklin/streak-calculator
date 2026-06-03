@@ -5,7 +5,40 @@
 ### Description:
 A microservice that accepts a history of timestamped completion events and returns streak metrics such as current streak, longest streak, and last active date. It can be integrated into any application that tracks repeated user actions or behavior over time.
 
-### User Stories / Func. Requirements / Quality Attributes / Non-Func. Requirements:
+## Setup
+```bash
+npm install
+npm test
+node server.js  # port 3001
+```
+ 
+## `POST /streak`
+```js
+fetch('http://localhost:3001/streak', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({
+    events: [
+      { timestamp: '2025-06-01T12:00:00Z' },
+      { timestamp: '2025-06-02T12:00:00Z' },
+    ]
+  })
+});
+// { current_streak: 2, longest_streak: 2, last_active: '2025-06-02' }
+```
+ 
+- An empty `events` array returns `current_streak: 0`
+- A single event returns `longest_streak: 1`
+- Handles 100+ concurrent requests without crashes or dropped data
+| Field | Type | Description |
+|---|---|---|
+| `current_streak` | `number` | Consecutive days ending today or yesterday |
+| `longest_streak` | `number` | Longest consecutive run ever recorded |
+| `last_active` | `string` | Most recent event date (`YYYY-MM-DD`) |
+ 
+Returns `400` if `events` is not an array or contains an invalid timestamp.
+
+### User Story / Func. Requirement / Quality Attribute / Non-Func. Requirement:
 
 **`User Story #1:`** Retrieve Current Streak
 
