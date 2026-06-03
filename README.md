@@ -9,7 +9,7 @@ A microservice that accepts a history of timestamped completion events and retur
 ```bash
 npm install
 npm test
-node server.js  # port 3001
+node server.js  # port 3001.
 ```
  
 ## `POST /streak`
@@ -38,7 +38,7 @@ fetch('http://localhost:3001/streak', {
  
 Returns `400` if `events` is not an array or contains an invalid timestamp.
 
-### User Story / Func. Requirement / Quality Attribute / Non-Func. Requirement:
+### User Stories / Func. Requirements / Quality Attributes / Non-Func. Requirements:
 
 **`User Story #1:`** Retrieve Current Streak
 
