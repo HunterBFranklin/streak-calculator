@@ -17,7 +17,7 @@ node server.js  # port 3004.
  
 ## `POST /streak`
 ```js
-fetch('http://localhost:3001/streak', {
+fetch('http://localhost:3004/streak', {
   method: 'POST',
   headers: { 'Content-Type': 'application/json' },
   body: JSON.stringify({
