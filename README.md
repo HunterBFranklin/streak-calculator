@@ -12,12 +12,12 @@ Plug into any application that tracks repeated user actions over time to surface
 ```bash
 npm install
 npm test
-node server.js  # port 3001.
+node server.js  # port 3004.
 ```
  
 ## `POST /streak`
 ```js
-fetch('http://localhost:3001/streak', {
+fetch('http://localhost:3004/streak', {
   method: 'POST',
   headers: { 'Content-Type': 'application/json' },
   body: JSON.stringify({
