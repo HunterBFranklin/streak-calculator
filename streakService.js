@@ -7,6 +7,15 @@ const express = require('express');
 const app = express();
 app.use(express.json());
 
+// Log every incoming request and response status.
+app.use((req, res, next) => {
+  const start = Date.now();
+  res.on('finish', () => {
+    console.log(`[streak-calculator] ${req.method} ${req.url} → ${res.statusCode} (${Date.now() - start}ms)`);
+  });
+  next();
+});
+
 // Converts any timestamp to a YYYY-MM-DD string (UTC).
 function toDateString(ts) {
   return new Date(ts).toISOString().slice(0, 10);
