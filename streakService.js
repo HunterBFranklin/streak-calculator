@@ -7,11 +7,16 @@ const express = require('express');
 const app = express();
 app.use(express.json());
 
+let reqCount = 0;
+
 // Log every incoming request and response status.
 app.use((req, res, next) => {
   const start = Date.now();
   res.on('finish', () => {
-    console.log(`[streak-calculator] ${req.method} ${req.url} → ${res.statusCode} (${Date.now() - start}ms)`);
+    const now = new Date();
+    const ts  = `${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}:${String(now.getSeconds()).padStart(2,'0')}`;
+    reqCount++;
+    console.log(`#${reqCount} [${ts}] [streak-calculator] ${req.method} ${req.url} → ${res.statusCode} (${Date.now() - start}ms)`);
   });
   next();
 });
